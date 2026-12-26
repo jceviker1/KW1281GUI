@@ -52,6 +52,14 @@ One-time: `dotnet tool install -g vpk` and set a GitHub token in `GH_TOKEN`.
 Both upload to the same GitHub Release under one version tag; each platform's
 installed app updates from its own channel.
 
+## Credits
+
+Built on **[KW1281Test](https://github.com/gmenounos/kw1281test)** by **Greg
+Menounos** (`gmenounos`), licensed under the MIT License. All of the actual
+vehicle communication is his work; this project is only an independent
+front-end and is **not affiliated with or endorsed by** the author.
+KW1281Test is not included here — download it from its repository.
+
 ## Disclaimer
 
 Diagnostic / immobiliser work can disable a vehicle if done wrong. Use at your
