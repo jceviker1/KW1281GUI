@@ -60,6 +60,11 @@ vehicle communication is his work; this project is only an independent
 front-end and is **not affiliated with or endorsed by** the author.
 KW1281Test is not included here — download it from its repository.
 
+Greg has given permission for this project on the condition that his license is
+included in any derived work. The full text is in
+[LICENSE-KW1281Test.txt](LICENSE-KW1281Test.txt) and is packaged with every
+build. Keep that file in any fork or redistribution.
+
 ## Disclaimer
 
 Diagnostic / immobiliser work can disable a vehicle if done wrong. Use at your

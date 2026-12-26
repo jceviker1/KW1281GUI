@@ -20,4 +20,10 @@
     <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Greg Menounos's MIT license must ship with every build. -->
+    <Content Include="../LICENSE-KW1281Test.txt" Link="LICENSE-KW1281Test.txt"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
