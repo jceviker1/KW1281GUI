@@ -48,7 +48,11 @@ namespace KW1281Gui
 
         public MainWindow()
         {
-            settingsPath = Path.Combine(AppContext.BaseDirectory, "kw1281gui.settings");
+            // Not next to the exe: updates replace that folder, and an AppImage is read-only.
+            string settingsDir = Path.Combine(Environment.GetFolderPath(
+                Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "KW1281Gui");
+            try { Directory.CreateDirectory(settingsDir); } catch { }
+            settingsPath = Path.Combine(settingsDir, "kw1281gui.settings");
             Width = 820; Height = 700; MinWidth = 700; MinHeight = 560;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
@@ -224,7 +228,7 @@ namespace KW1281Gui
             // Row 1: exe path (fills)
             exeLbl = Lbl(110);
             exeBox = new TextBox();
-            browseBtn = new Button { Width = 100 };
+            browseBtn = new Button { MinWidth = 100 };
             browseBtn.Click += async (s, e) => await BrowseExe();
             var row1 = new DockPanel { LastChildFill = true };
             DockPanel.SetDock(exeLbl, Dock.Left);
@@ -234,7 +238,7 @@ namespace KW1281Gui
             // Row 2: port / baud / language
             portLbl = Lbl(110);
             portBox = new TextBox { Width = 220, Text = OperatingSystem.IsWindows() ? "COM1" : "/dev/ttyUSB0" };
-            baudLbl = Lbl(50);
+            baudLbl = Lbl(72);
             baudBox = new ComboBox { Width = 90, ItemsSource = new[] { "10400", "9600" }, SelectedIndex = 0 };
             langLbl = Lbl(70);
             langBox = new ComboBox { Width = 120, ItemsSource = new[] { "English", "Deutsch" }, SelectedIndex = 0 };
@@ -248,8 +252,8 @@ namespace KW1281Gui
             // Row 3: SKC / keys
             skcLbl = Lbl(110);
             skcBox = new TextBox { Width = 120 };
-            keysLbl = Lbl(50);
-            keysBox = new NumericUpDown { Width = 90, Minimum = 1, Maximum = 8, Value = 2, Increment = 1 };
+            keysLbl = Lbl(72);
+            keysBox = new NumericUpDown { Width = 130, FormatString = "0", Minimum = 1, Maximum = 8, Value = 2, Increment = 1 };
             var row3 = HStack(skcLbl, skcBox, keysLbl, keysBox);
 
             // Row 4: quick buttons (wrap)
@@ -268,7 +272,7 @@ namespace KW1281Gui
             cmdBox.SelectionChanged += (s, e) => OnCmdSelected();
             addrLbl = Lbl(70);
             addrBox = new TextBox { Width = 60, Text = "17" };
-            runCmdBtn = new Button { Width = 150 };
+            runCmdBtn = new Button { MinWidth = 150 };
             runCmdBtn.Click += async (s, e) => await RunPickedCommand();
             var row5 = HStack(cmdLbl, cmdBox, addrLbl, addrBox, runCmdBtn);
 
@@ -283,11 +287,11 @@ namespace KW1281Gui
             hintLbl = new TextBlock { Foreground = Brushes.Gray, Margin = new Thickness(110, 0, 0, 0) };
 
             // Row 8: stop / clear / update (wrap)
-            stopBtn = new Button { Width = 100, Margin = new Thickness(0, 0, 6, 0) };
+            stopBtn = new Button { MinWidth = 100, Margin = new Thickness(0, 0, 6, 0) };
             stopBtn.Click += (s, e) => StopCurrent();
-            clearBtn = new Button { Width = 130, Margin = new Thickness(0, 0, 6, 0) };
+            clearBtn = new Button { MinWidth = 130, Margin = new Thickness(0, 0, 6, 0) };
             clearBtn.Click += (s, e) => { outputBox.Text = ""; };
-            updateBtn = new Button { Width = 160 };
+            updateBtn = new Button { MinWidth = 160 };
             updateBtn.Click += async (s, e) => await CheckForUpdates(true);
             var row8 = new WrapPanel { Orientation = Orientation.Horizontal };
             row8.Children.Add(stopBtn); row8.Children.Add(clearBtn); row8.Children.Add(updateBtn);
@@ -303,6 +307,11 @@ namespace KW1281Gui
                 FontFamily = new FontFamily("monospace"), FontSize = 13,
                 Margin = new Thickness(10, 0, 10, 0), VerticalContentAlignment = VerticalAlignment.Top
             };
+            // The theme swaps in a white background on hover/focus, which hides the green text.
+            foreach (var key in new[] { "TextControlBackgroundPointerOver", "TextControlBackgroundFocused" })
+                outputBox.Resources[key] = Brushes.Black;
+            foreach (var key in new[] { "TextControlForegroundPointerOver", "TextControlForegroundFocused" })
+                outputBox.Resources[key] = outputBox.Foreground;
             ScrollViewer.SetHorizontalScrollBarVisibility(outputBox, ScrollBarVisibility.Auto);
             ScrollViewer.SetVerticalScrollBarVisibility(outputBox, ScrollBarVisibility.Auto);
 
