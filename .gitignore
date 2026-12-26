@@ -1,0 +1,21 @@
+# build output
+bin/
+obj/
+publish/
+publish-win/
+publish-linux/
+Releases/
+
+# Velopack
+*.nupkg
+*.AppImage
+*-Setup.exe
+
+# user settings produced at runtime
+kw1281gui.settings
+
+# IDE / OS
+.vs/
+.idea/
+*.user
+.DS_Store
