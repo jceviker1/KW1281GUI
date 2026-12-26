@@ -12,6 +12,8 @@ KW1281Test's commands, a live console, an **English / Deutsch** interface, and
 > This app shells out to your own copy of KW1281Test — it does **not** include
 > it. Build or download KW1281Test separately and point this app at its
 > executable (or `.dll`).
+>
+> All original code was developed and is credited to the awesome work of Greg Menounos (@gmenounos)!!!
 
 ## Features
 
