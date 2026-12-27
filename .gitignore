@@ -19,3 +19,5 @@ kw1281gui.settings
 .idea/
 *.user
 .DS_Store
+
+release/

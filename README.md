@@ -9,9 +9,9 @@ It gives you buttons for the common jobs, a dropdown exposing **all** of
 KW1281Test's commands, a live console, an **English / Deutsch** interface, and
 **auto-update** via GitHub Releases (Velopack).
 
-> This app shells out to your own copy of KW1281Test — it does **not** include
-> it. Build or download KW1281Test separately and point this app at its
-> executable (or `.dll`).
+> This app shells out to KW1281Test. The Chromebook installers include a copy;
+> for Windows and the AppImages, download KW1281Test separately and point this
+> app at its executable (or `.dll`).
 >
 > All original code was developed and is credited to the awesome work of Greg Menounos (@gmenounos)!!!
 
@@ -37,20 +37,26 @@ dotnet run --project src/KW1281Gui.csproj
 
 ### ChromeOS notes
 
-Run inside the Linux (Crostini) container. Enable the flags
-`chrome://flags/#crostini-usb-support` and `#crostini-usb-allow-unsupported`,
-share the USB cable with Linux, confirm it with `ls /dev/ttyUSB*`, and add
-yourself to the `dialout` group (`sudo usermod -aG dialout $USER`).
+1. Turn on **Settings > About ChromeOS > Developers > Linux development environment**.
+2. Run `uname -m` in the Linux terminal. Download `KW1281Gui-chromebook-arm64.deb`
+   for `aarch64`, or `KW1281Gui-chromebook-amd64.deb` for `x86_64`.
+3. Move it to **Linux files**, double-click it and install it with Linux. KW1281Test
+   is included and already selected.
+4. Plug in the cable, connect it to Linux and check it with `ls /dev/ttyUSB*`.
+
+Dump files are saved in the `KW1281` folder in **Linux files**.
 
 ## Publishing updates (maintainer)
 
-One-time: `dotnet tool install -g vpk` and set a GitHub token in `GH_TOKEN`.
+1. Push your changes to `main`.
+2. Open **Actions > Release > Run workflow** and enter a version higher than the last.
 
-- Windows:  `.\release-windows.ps1 -Version 1.0.1`
-- Linux:    `./release-linux.sh 1.0.1`  (run in Crostini)
+GitHub builds Windows, Linux and ARM and publishes one release. Installed copies
+offer it the next time they start. The app updates itself, but the KW1281Test copy
+from a Chromebook installer only changes when a newer `.deb` is installed.
 
-Both upload to the same GitHub Release under one version tag; each platform's
-installed app updates from its own channel.
+To build the same files yourself on Linux: `packaging/build-release.sh 1.0.1`.
+`release-windows.ps1` and `release-linux.sh` still publish a single platform by hand.
 
 ## Credits
 
@@ -58,7 +64,8 @@ Built on **[KW1281Test](https://github.com/gmenounos/kw1281test)** by **Greg
 Menounos** (`gmenounos`), licensed under the MIT License. All of the actual
 vehicle communication is his work; this project is only an independent
 front-end and is **not affiliated with or endorsed by** the author.
-KW1281Test is not included here — download it from its repository.
+KW1281Test's source is not in this repository. The Chromebook installers bundle his
+released program together with his license.
 
 Greg has given permission for this project on the condition that his license is
 included in any derived work. The full text is in
