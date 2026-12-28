@@ -39,7 +39,26 @@ internal static class Strings
     public static readonly Text Checking = new("Checking your car", "Auto wird geprüft");
     public static readonly Text CheckDone = new("Your car", "Dein Auto");
     public static readonly Text Stop = new("Stop", "Stopp");
-    public static readonly Text Share = new("Share report", "Bericht teilen");
+    public static readonly Text Share = new("Share as short text", "Als kurzen Text teilen");
+    public static readonly Text FullReport = new("Full report", "Vollständiger Bericht");
+    public static readonly Text FullReportCarHelp = new(
+        "A PDF of the whole car: every part with its faults, what they mean, part numbers and the original text. It contains the vehicle number (VIN) if the car gave it.",
+        "Ein PDF über das ganze Auto: jeder Teil mit seinen Fehlern, ihrer Bedeutung, Teilenummern und dem Originaltext. Es enthält die Fahrgestellnummer (FIN), falls das Auto sie genannt hat.");
+    public static readonly Text FullReportPartHelp = new(
+        "A PDF of this part: its faults, what they mean, part numbers and the original text. It contains the vehicle number (VIN) if the part gave it.",
+        "Ein PDF über diesen Teil: seine Fehler, ihre Bedeutung, Teilenummern und der Originaltext. Es enthält die Fahrgestellnummer (FIN), falls der Teil sie genannt hat.");
+    public static readonly Text OpenPdf = new("Open PDF", "PDF öffnen");
+    public static readonly Text SharePdf = new("Share PDF", "PDF teilen");
+    public static readonly Text ReportFailed = new(
+        "The PDF could not be created or opened. Try sharing it instead.",
+        "Das PDF konnte nicht erstellt oder geöffnet werden. Versuche, es zu teilen.");
+    public static readonly Text ReadOn = new("Read on", "Gelesen am");
+    public static readonly Text OriginalNote = new(
+        "Exactly as the tool wrote it, for a workshop or a forum.",
+        "Genau so, wie das Programm ihn geschrieben hat, für eine Werkstatt oder ein Forum.");
+    public static readonly Text ReportFooter = new(
+        "Read with KW1281Test by Greg Menounos. The explanations are a help, not a diagnosis.",
+        "Gelesen mit KW1281Test von Greg Menounos. Die Erklärungen sind eine Hilfe, keine Diagnose.");
     public static readonly Text Waiting = new("Waiting", "Wartet");
     public static readonly Text Reading = new("Reading", "Wird gelesen");
     public static readonly Text NoFaults = new("No faults stored", "Keine Fehler gespeichert");
@@ -110,9 +129,29 @@ internal static class Strings
         "Das Kabel konnte nicht geöffnet werden. Bitte abziehen, wieder einstecken und wiederholen.");
 
     public static readonly Text AboutBody = new(
-        "This app reads VW, Audi, Seat and Skoda cars that speak KWP1281 or KWP2000 over a KKL cable. All communication with the car is done by KW1281Test by Greg Menounos, which runs inside this app unchanged.\n\nThe explanations are written for this app. They are a help, not a diagnosis, and can be wrong for your car. The original text is always available under \"What the app did\".\n\nThe app stores no car data and sends nothing over the internet. This is an independent project, not made or endorsed by Greg Menounos or Volkswagen.",
-        "Diese App liest Autos von VW, Audi, Seat und Skoda, die über ein KKL-Kabel KWP1281 oder KWP2000 sprechen. Die gesamte Kommunikation mit dem Auto übernimmt KW1281Test von Greg Menounos, das unverändert in dieser App läuft.\n\nDie Erklärungen wurden für diese App geschrieben. Sie sind eine Hilfe, keine Diagnose, und können für dein Auto falsch sein. Der Originaltext steht immer unter \"Was die App gemacht hat\".\n\nDie App speichert keine Fahrzeugdaten und sendet nichts ins Internet. Sie ist ein unabhängiges Projekt und stammt nicht von Greg Menounos oder Volkswagen.");
+        "This app reads VW, Audi, Seat and Skoda cars that speak KWP1281 or KWP2000 over a KKL cable. All communication with the car is done by KW1281Test by Greg Menounos, which runs inside this app unchanged.\n\nThe explanations are written for this app. They are a help, not a diagnosis, and can be wrong for your car. The original text is always available under \"What the app did\".\n\nThe app stores no car data. It goes online only to look for a newer version on GitHub and to download it when you ask. Car data leaves the phone only if you share a report. This is an independent project, not made or endorsed by Greg Menounos or Volkswagen.",
+        "Diese App liest Autos von VW, Audi, Seat und Skoda, die über ein KKL-Kabel KWP1281 oder KWP2000 sprechen. Die gesamte Kommunikation mit dem Auto übernimmt KW1281Test von Greg Menounos, das unverändert in dieser App läuft.\n\nDie Erklärungen wurden für diese App geschrieben. Sie sind eine Hilfe, keine Diagnose, und können für dein Auto falsch sein. Der Originaltext steht immer unter \"Was die App gemacht hat\".\n\nDie App speichert keine Fahrzeugdaten. Ins Internet geht sie nur, um auf GitHub nach einer neueren Version zu sehen und sie auf deinen Wunsch zu laden. Fahrzeugdaten verlassen das Handy nur, wenn du einen Bericht teilst. Sie ist ein unabhängiges Projekt und stammt nicht von Greg Menounos oder Volkswagen.");
     public static readonly Text Version = new("Version", "Version");
+
+    public static readonly Text UpdateHelp = new(
+        "Android asks you once more before it installs. The app closes for the update, so open it again afterwards.",
+        "Android fragt vor dem Installieren noch einmal nach. Die App schließt sich dabei, öffne sie danach einfach wieder.");
+    public static readonly Text UpdateInstall = new("Download and install", "Laden und installieren");
+    public static readonly Text UpdateInstalling = new("Waiting for Android to install it", "Warte auf die Installation durch Android");
+    public static readonly Text UpdateFailed = new(
+        "The update was not installed. Try again, and check the internet connection if it keeps failing.",
+        "Das Update wurde nicht installiert. Versuche es noch einmal und prüfe die Internetverbindung, wenn es weiter nicht klappt.");
+    public static readonly Text UpdateCheck = new("Check for updates", "Nach Updates suchen");
+    public static readonly Text UpdateChecking = new("Checking for updates", "Suche nach Updates");
+    public static readonly Text UpToDate = new("You have the latest version.", "Du hast die neueste Version.");
+    public static readonly Text UpdateCheckFailed = new(
+        "Could not check for updates. Is the phone online?",
+        "Die Suche nach Updates hat nicht geklappt. Ist das Handy online?");
+
+    public static Text UpdateAvailable(System.Version version) =>
+        new($"Version {version} is available", $"Version {version} ist da");
+
+    public static Text UpdateDownloading(int percent) => new($"Downloading, {percent} %", $"Wird geladen, {percent} %");
 
     public static Text FaultCount(int n) => n == 1
         ? new("1 fault stored", "1 Fehler gespeichert")
@@ -128,6 +167,9 @@ internal static class Strings
             (incomplete == 0 ? "" : $" {incomplete} could not be read completely."),
             $"{fine} {(fine == 1 ? "Teil hat" : "Teile haben")} keine Fehler." +
             (incomplete == 0 ? "" : $" {incomplete} {(incomplete == 1 ? "konnte" : "konnten")} nicht ganz gelesen werden."));
+
+    public static Text BeforeClearing(int n) =>
+        new($"Stored before clearing: {n}", $"Vor dem Löschen gespeichert: {n}");
 
     public static Text Progress(int done, int total) => new($"{done} of {total} parts", $"{done} von {total} Teilen");
 }

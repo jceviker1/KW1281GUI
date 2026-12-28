@@ -3,9 +3,10 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>
-    <!-- Version shown in the app and used for the APK. Bump for every release. -->
-    <MobileVersion>0.1.0</MobileVersion>
-    <MobileVersionCode>1</MobileVersionCode>
+    <!-- Version shown in the app and used for the APK. The release workflow sets it to the release's version. -->
+    <MobileVersion Condition="'$(MobileVersion)' == ''">0.2.0</MobileVersion>
+    <!-- Android only installs a higher number over a lower one: 1.2.3 becomes 10203. -->
+    <MobileVersionCode>$([MSBuild]::Add($([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(MobileVersion)').Major), 10000)), $([MSBuild]::Multiply($([System.Version]::Parse('$(MobileVersion)').Minor), 100)))), $([System.Version]::Parse('$(MobileVersion)').Build)))</MobileVersionCode>
     <AvaloniaVersion>12.2.2</AvaloniaVersion>
   </PropertyGroup>
 </Project>

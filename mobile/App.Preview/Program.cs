@@ -32,14 +32,20 @@ Shot("02-home-demo");
 Tap("Check the whole car");
 Wait(() => HasText("Instrument cluster"), 90);
 Shot("03-checking");
-Wait(() => HasText("Share report"), 150);
+Wait(() => HasText("Open PDF"), 150);
 Shot("04-result");
+Tap("Open PDF");
+File.Copy(phone.File, Path.Combine(folder, "report-car-en.pdf"), true);
+Scroll(400);
+Shot("04-result-report");
 Tap("Instrument cluster");
 Shot("05-cluster");
 Tap("Deutsch");
 Shot("06-cluster-de");
 Scroll(700);
 Shot("07-cluster-de-scrolled");
+Tap("PDF teilen");
+File.Copy(phone.File, Path.Combine(folder, "report-part-de.pdf"), true);
 Tap("Was die App gemacht hat");
 Scroll(1500);
 Shot("08-protocol-de");
@@ -60,7 +66,7 @@ Application.Current!.RequestedThemeVariant = ThemeVariant.Dark;
 Shot("13-cleared-dark");
 Tap("Zurück");
 Shot("14-result-dark-de");
-Tap("Bericht teilen");
+Tap("Als kurzen Text teilen");
 File.WriteAllText(Path.Combine(folder, "report-de.txt"), phone.Shared);
 Tap("Zurück");
 Tap("Über die App und Lizenzen");
@@ -137,6 +143,11 @@ internal sealed class PreviewPhone : IPhone
     public void AskForCable() { }
     public IInterface OpenCable() => throw new NotSupportedException();
     public void Share(string title, string text) => Shared = text;
+    public string CacheFolder => Path.GetTempPath();
+    public void InstallApp(string file) { }
+    public event Action<bool>? InstallEnded { add { } remove { } }
+    public string File = "";
+    public void ShowFile(string title, string file, string type, bool share) => File = file;
     public void KeepScreenOn(bool on) { }
     public string? LoadSetting(string name) => "en";
     public void SaveSetting(string name, string value) { }

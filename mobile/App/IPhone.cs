@@ -18,6 +18,14 @@ public interface IPhone
     IInterface OpenCable();
     void Share(string title, string text);
     void KeepScreenOn(bool on);
+    /// <summary>Opens a file from the reports folder in another app, or shares it. Throws if no app can.</summary>
+    void ShowFile(string title, string file, string type, bool share);
+    /// <summary>For temporary files. Android may empty it at any time.</summary>
+    string CacheFolder { get; }
+    /// <summary>Hands an app file to Android, which asks the person before it installs.</summary>
+    void InstallApp(string file);
+    /// <summary>The installation succeeded, or failed or was declined. May be raised on any thread.</summary>
+    event Action<bool>? InstallEnded;
     string? LoadSetting(string name);
     void SaveSetting(string name, string value);
 }

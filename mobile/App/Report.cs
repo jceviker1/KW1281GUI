@@ -43,6 +43,28 @@ internal static class Report
         return s.ToString();
     }
 
+    /// <summary>What the status means, where it needs a sentence.</summary>
+    public static Text? StatusHelp(ModuleReport module) => module switch
+    {
+        { FaultsBeforeClearing: not null, Status: ModuleStatus.NoFaults } => Strings.Cleared,
+        { FaultsBeforeClearing: not null, Status: ModuleStatus.Faults } => Strings.ClearedSome,
+        { FaultsBeforeClearing: not null } => Strings.ClearFailed,
+        { Status: ModuleStatus.NoFaults } => Strings.NoFaultsHelp,
+        { Status: ModuleStatus.NoAnswer } => Strings.NoAnswerHelp,
+        { Status: ModuleStatus.Incomplete } => Strings.IncompleteHelp,
+        { Status: ModuleStatus.Stopped } => Strings.StoppedHelp,
+        _ => (Text?)null
+    };
+
+    /// <summary>What the module says about itself. Leaves out what it did not say.</summary>
+    public static List<(Text Name, string Value)> Facts(ModuleReport module) =>
+        new (Text Name, string? Value)[]
+        {
+            (Strings.PartNumber, module.PartNumber), (Strings.Component, module.Component),
+            (Strings.Coding, module.Coding), (Strings.Workshop, module.WorkshopCode),
+            (Strings.Vin, module.Vin), (Strings.Immobilizer, module.ImmobilizerId)
+        }.Where(f => !string.IsNullOrEmpty(f.Value)).Select(f => (f.Name, f.Value!)).ToList();
+
     public static Text StatusText(ModuleReport module) => module.Status switch
     {
         ModuleStatus.NoFaults => Strings.NoFaults,

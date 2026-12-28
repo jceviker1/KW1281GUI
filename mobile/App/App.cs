@@ -26,6 +26,7 @@ public class App : Application
             case IActivityApplicationLifetime activity:
                 // Android may recreate the activity, for example on rotation. The state lives on.
                 var state = new Session(phone);
+                _ = state.Updates.Check(quiet: true);
                 activity.MainViewFactory = () => new MainView(state);
                 break;
             case ISingleViewApplicationLifetime single:

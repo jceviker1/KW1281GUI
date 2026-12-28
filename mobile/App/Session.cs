@@ -31,6 +31,8 @@ public sealed class Session
             LiveLines.Add(line);
             Changed?.Invoke();
         });
+        Updates = new Updater(phone);
+        Updates.Changed += () => Changed?.Invoke();
         phone.CableChanged += () => Dispatcher.UIThread.Post(() => Changed?.Invoke());
 
         Language = phone.LoadSetting("language") switch
@@ -42,6 +44,7 @@ public sealed class Session
     }
 
     internal IPhone Phone { get; }
+    internal Updater Updates { get; }
 
     /// <summary>Raised on the UI thread.</summary>
     internal event Action? Changed;
@@ -93,6 +96,7 @@ public sealed class Session
         _back.Push(Page);
         Page = page;
         Problem = null;
+        ReportFailed = false;
         Changed?.Invoke();
     }
 
@@ -227,6 +231,35 @@ public sealed class Session
 
     internal void Share(IReadOnlyList<ModuleReport> modules) =>
         Phone.Share(T(Strings.AppName), Report.Write(modules, Demo, Language));
+
+    internal bool ReportFailed { get; private set; }
+
+    /// <summary>Writes the PDF and opens or shares it.</summary>
+    internal void FullReport(IReadOnlyList<ModuleReport> modules, bool share)
+    {
+        try
+        {
+            var folder = Path.Combine(Phone.CacheFolder, "reports");
+            if (Directory.Exists(folder))
+            {
+                Directory.Delete(folder, true); // Old reports hold the VIN. Do not collect them.
+            }
+            Directory.CreateDirectory(folder);
+            var part = modules.Count == 1 ? $"-{modules[0].Address:X2}" : "";
+            var file = Path.Combine(folder, $"KW1281{part}-{DateTime.Now:yyyy-MM-dd-HHmm}.pdf");
+            using (var stream = File.Create(file))
+            {
+                PdfReport.Write(stream, modules, Demo, Language);
+            }
+            ReportFailed = false;
+            Phone.ShowFile(T(Strings.FullReport), file, "application/pdf", share);
+        }
+        catch (Exception)
+        {
+            ReportFailed = true;
+        }
+        Changed?.Invoke();
+    }
 
     private async Task Run(Func<Task> work)
     {

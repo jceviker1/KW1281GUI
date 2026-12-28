@@ -135,11 +135,13 @@ public sealed class MainView : UserControl
             _shown = _s.Page;
         }
         _header.Child = Header();
+        // Lists come back where they were left. Every other page starts at the top. A page that only
+        // changes stays where it is.
+        var offset = !newPage ? _scroller.Offset
+            : _shown is Page.Home or Page.Scan ? _scroll.GetValueOrDefault(_shown) : default;
         _scroller.Content = body;
-        if (newPage)
+        if (newPage || offset != default)
         {
-            // Lists come back where they were left. Everything else starts at the top.
-            var offset = _shown is Page.Home or Page.Scan ? _scroll.GetValueOrDefault(_shown) : default;
             Dispatcher.UIThread.Post(() => _scroller.Offset = offset, DispatcherPriority.Loaded);
         }
         _dialog.Child = _s.AskToClear ? ClearDialog() : null;
@@ -204,6 +206,10 @@ public sealed class MainView : UserControl
     private StackPanel HomePage()
     {
         var page = Column(16);
+        if (_s.Updates.NewVersion != null)
+        {
+            page.Children.Add(UpdateCard());
+        }
         page.Children.Add(CableCard());
 
         var check = Column(4);
@@ -219,6 +225,28 @@ public sealed class MainView : UserControl
 
         page.Children.Add(Quiet(T(Strings.About), () => _s.Go(Page.About)));
         return page;
+    }
+
+    private Control UpdateCard()
+    {
+        var updates = _s.Updates;
+        var content = Column(8);
+        content.Children.Add(Status(_c.Accent, T(Strings.UpdateAvailable(updates.NewVersion!))));
+        switch (updates.State)
+        {
+            case UpdateState.Downloading:
+                content.Children.Add(Body(T(Strings.UpdateDownloading(updates.Percent))));
+                content.Children.Add(Bar(updates.Percent, 100));
+                break;
+            case UpdateState.Installing:
+                content.Children.Add(Body(T(Strings.UpdateInstalling)));
+                break;
+            default:
+                content.Children.Add(Body(T(updates.State == UpdateState.InstallFailed ? Strings.UpdateFailed : Strings.UpdateHelp)));
+                content.Children.Add(Primary(T(Strings.UpdateInstall), () => _ = updates.Install(), !_s.Busy));
+                break;
+        }
+        return Card(content);
     }
 
     private Control CableCard()
@@ -315,7 +343,7 @@ public sealed class MainView : UserControl
         }
         if (!_s.Busy && _s.Scan.Count > 0 && answered.Count > 0)
         {
-            page.Children.Add(Primary(T(Strings.Share), () => _s.Share(_s.Scan)));
+            page.Children.Add(ReportCard(_s.Scan));
             page.Children.Add(Secondary(T(Strings.ReadAgain), () => _ = _s.StartScan(), _s.CanRun));
         }
         else if (!_s.Busy && _s.Problem != null)
@@ -352,18 +380,7 @@ public sealed class MainView : UserControl
 
         var head = Column(6);
         head.Children.Add(Label(T(Report.StatusText(module)), 24, FontWeight.Bold));
-        var help = module switch
-        {
-            { FaultsBeforeClearing: not null, Status: ModuleStatus.NoFaults } => Strings.Cleared,
-            { FaultsBeforeClearing: not null, Status: ModuleStatus.Faults } => Strings.ClearedSome,
-            { FaultsBeforeClearing: not null } => Strings.ClearFailed,
-            { Status: ModuleStatus.NoFaults } => Strings.NoFaultsHelp,
-            { Status: ModuleStatus.NoAnswer } => Strings.NoAnswerHelp,
-            { Status: ModuleStatus.Incomplete } => Strings.IncompleteHelp,
-            { Status: ModuleStatus.Stopped } => Strings.StoppedHelp,
-            _ => (Text?)null
-        };
-        if (help is { } text)
+        if (Report.StatusHelp(module) is { } text)
         {
             head.Children.Add(Body(T(text)));
         }
@@ -386,22 +403,17 @@ public sealed class MainView : UserControl
             actions.Children.Add(Primary(T(Strings.Live), () => _ = _s.StartLive(), _s.CanRun && !_s.Busy));
         }
         actions.Children.Add(Secondary(T(Strings.ReadAgain), () => _ = _s.StartModule(module.Address), _s.CanRun && !_s.Busy));
-        if (reachable)
-        {
-            actions.Children.Add(Secondary(T(Strings.Share), () => _s.Share([module])));
-        }
         if (module.Faults.Count > 0)
         {
             actions.Children.Add(Secondary(T(Strings.Clear), () => _s.Confirm(true), _s.CanRun && !_s.Busy, _c.Bad));
         }
         page.Children.Add(actions);
-
-        var facts = new (Text Name, string? Value)[]
+        if (module.Status != ModuleStatus.NoAnswer)
         {
-            (Strings.PartNumber, module.PartNumber), (Strings.Component, module.Component),
-            (Strings.Coding, module.Coding), (Strings.Workshop, module.WorkshopCode),
-            (Strings.Vin, module.Vin), (Strings.Immobilizer, module.ImmobilizerId)
-        }.Where(f => !string.IsNullOrEmpty(f.Value)).ToList();
+            page.Children.Add(ReportCard([module]));
+        }
+
+        var facts = Report.Facts(module);
         if (facts.Count > 0)
         {
             var card = Column(12);
@@ -421,6 +433,21 @@ public sealed class MainView : UserControl
 
         page.Children.Add(ProtocolCard(module.Lines));
         return page;
+    }
+
+    private Control ReportCard(IReadOnlyList<ModuleReport> modules)
+    {
+        var card = Column(10);
+        card.Children.Add(Label(T(Strings.FullReport), 17, FontWeight.SemiBold));
+        card.Children.Add(Body(T(modules.Count > 1 ? Strings.FullReportCarHelp : Strings.FullReportPartHelp)));
+        if (_s.ReportFailed)
+        {
+            card.Children.Add(Card(Body(T(Strings.ReportFailed)), _c.BadSoft));
+        }
+        card.Children.Add(Primary(T(Strings.OpenPdf), () => _s.FullReport(modules, share: false)));
+        card.Children.Add(Secondary(T(Strings.SharePdf), () => _s.FullReport(modules, share: true)));
+        card.Children.Add(Secondary(T(Strings.Share), () => _s.Share(modules)));
+        return Card(card);
     }
 
     private Control FaultCard(ExplainedFault fault)
@@ -597,8 +624,8 @@ public sealed class MainView : UserControl
     private StackPanel AboutPage()
     {
         var page = Column(16);
+        page.Children.Add(VersionCard());
         page.Children.Add(Card(Body(T(Strings.AboutBody))));
-        page.Children.Add(Small($"{T(Strings.Version)} {typeof(MainView).Assembly.GetName().Version?.ToString(3)}"));
         foreach (var (name, file) in new[]
         {
             ("KW1281Test, Greg Menounos", "LICENSE-KW1281Test.txt"),
@@ -613,6 +640,25 @@ public sealed class MainView : UserControl
         }
         page.Children.Add(Small("Avalonia (MIT), .NET (MIT)"));
         return page;
+    }
+
+    private Control VersionCard()
+    {
+        var updates = _s.Updates;
+        if (updates.NewVersion != null)
+        {
+            return UpdateCard();
+        }
+        var content = Column(8);
+        content.Children.Add(Label($"{T(Strings.Version)} {Updater.Current}", 17, FontWeight.SemiBold));
+        if (updates.State is UpdateState.UpToDate or UpdateState.CheckFailed)
+        {
+            content.Children.Add(Body(T(updates.State == UpdateState.UpToDate ? Strings.UpToDate : Strings.UpdateCheckFailed)));
+        }
+        var checking = updates.State == UpdateState.Checking;
+        content.Children.Add(Secondary(T(checking ? Strings.UpdateChecking : Strings.UpdateCheck),
+            () => _ = updates.Check(quiet: false), !checking));
+        return Card(content);
     }
 
     private Control ClearDialog()
