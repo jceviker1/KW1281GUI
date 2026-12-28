@@ -4,7 +4,7 @@
 # The Android app needs two repository secrets (Settings > Secrets and variables > Actions):
 #   ANDROID_KEYSTORE_BASE64  the signing key file as base64 text
 #   ANDROID_KEYSTORE_PASS    its password
-# Without them the release is published without the Android app.
+# Without both of them the release is published without the Android app.
 name: Release
 
 on:
@@ -48,6 +48,24 @@ jobs:
             echo "::error::$VERSION is not higher than the last release, $last"; exit 1
           fi
 
+      - name: Check the Android signing key
+        id: android
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KEYSTORE" ] && [ -z "$ANDROID_KEYSTORE_PASS" ]; then
+            echo "::warning::The Android app is not in this release: its two signing secrets are not set."
+            exit
+          fi
+          [ -n "$KEYSTORE" ] || { echo "::error::The repository secret ANDROID_KEYSTORE_BASE64 is missing or empty."; exit 1; }
+          [ -n "$ANDROID_KEYSTORE_PASS" ] || { echo "::error::The repository secret ANDROID_KEYSTORE_PASS is missing or empty."; exit 1; }
+          printf %s "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/android.keystore" ||
+            { echo "::error::ANDROID_KEYSTORE_BASE64 was not copied completely."; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/android.keystore" -storepass:env ANDROID_KEYSTORE_PASS -alias kw1281 > /dev/null ||
+            { echo "::error::ANDROID_KEYSTORE_PASS does not open the key in ANDROID_KEYSTORE_BASE64. Paste both again."; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
@@ -61,18 +79,7 @@ jobs:
       - name: Build everything
         run: packaging/build-release.sh "$VERSION" "$TOOL_VERSION"
 
-      # Only after the desktop apps, so that they are still built with the .NET 8 SDK.
-      - name: Is the Android signing key set up?
-        id: android
-        env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          if [ -n "$KEYSTORE" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::The Android app is not in this release: the ANDROID_KEYSTORE_BASE64 secret is missing."
-          fi
-
+      # Only after the desktop apps, so that they do not depend on these tools.
       - uses: actions/setup-dotnet@v6
         if: steps.android.outputs.ready
         with:
@@ -81,14 +88,12 @@ jobs:
       - name: Build the Android app
         if: steps.android.outputs.ready
         env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
           ANDROID_KEYSTORE: ${{ runner.temp }}/android.keystore
         run: |
-          printf %s "$KEYSTORE" | base64 -d > "$ANDROID_KEYSTORE"
           export JAVA_HOME=$JAVA_HOME_21_X64
           (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
-          dotnet workload install android
+          (cd mobile && dotnet --version && dotnet workload install android)
           packaging/build-android.sh "$VERSION"
 
       - name: Publish the release
@@ -98,7 +103,7 @@ jobs:
             cat <<'EOF'
           **Downloads**
           - Windows: `KW1281Gui-win-Setup.exe`
-          - Android: `KW1281-Car-Check.apk` (reads cars only, KW1281Test included)
+          - Android: `KW1281-Car-Check.apk` (checks a car and clears faults, KW1281Test included)
           - Chromebook with an ARM processor (`uname -m` says `aarch64`): `KW1281Gui-chromebook-arm64.deb`
           - Chromebook with an Intel or AMD processor (`x86_64`): `KW1281Gui-chromebook-amd64.deb`
           - Other Linux: `KW1281Gui.AppImage` (Intel/AMD) or `KW1281Gui-linux-arm64.AppImage` (ARM)

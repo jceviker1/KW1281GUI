@@ -18,7 +18,8 @@ TOOLS=$ANDROID_HOME/build-tools/36.0.0
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 mkdir -p release
 
-dotnet publish mobile/App.Android -c Release -p:MobileVersion="$VERSION" -p:AndroidSdkDirectory="$ANDROID_HOME" -o "$WORK/out"
+# From inside mobile, because global.json there picks the .NET version.
+(cd mobile && dotnet publish App.Android -c Release -p:MobileVersion="$VERSION" -p:AndroidSdkDirectory="$ANDROID_HOME" -o "$WORK/out")
 "$TOOLS/zipalign" -P 16 4 "$WORK/out/io.github.jceviker1.kw1281mobile.apk" "$WORK/aligned.apk"
 # Installed copies look for this file name. Do not rename it.
 "$TOOLS/apksigner" sign --ks "$ANDROID_KEYSTORE" --ks-key-alias kw1281 --ks-pass env:ANDROID_KEYSTORE_PASS \
