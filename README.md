@@ -15,6 +15,8 @@ KW1281Test's commands, a live console, an **English / Deutsch** interface, and
 >
 > All original code was developed and is credited to the awesome work of Greg Menounos (@gmenounos)!!!
 
+The **Android** app is a separate project in [`mobile`](mobile/README.md).
+
 ## Features
 
 - Quick buttons: Identify Cluster / Engine, Read Faults, Get SKC, Adapt Keys

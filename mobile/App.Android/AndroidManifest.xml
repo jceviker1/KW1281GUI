@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- No internet permission: the app never sends anything anywhere by itself. -->
+  <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+  <application android:label="@string/app_name" android:icon="@mipmap/icon" android:theme="@style/AppTheme" android:allowBackup="false" />
+</manifest>

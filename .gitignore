@@ -21,3 +21,7 @@ kw1281gui.settings
 .DS_Store
 
 release/
+
+# Android signing key: must never be in the repository
+*.keystore
+*.jks

@@ -1,0 +1,250 @@
+# Own wording. Columns: code, English title, German title, advice key (see advice.tsv)
+257	ABS inlet valve, front left	ABS-Einlassventil vorn links	absvalve
+259	ABS inlet valve, front right	ABS-Einlassventil vorn rechts	absvalve
+265	ABS outlet valve, front left	ABS-Auslassventil vorn links	absvalve
+267	ABS outlet valve, front right	ABS-Auslassventil vorn rechts	absvalve
+273	ABS inlet valve, rear right	ABS-Einlassventil hinten rechts	absvalve
+274	ABS inlet valve, rear left	ABS-Einlassventil hinten links	absvalve
+275	ABS outlet valve, rear right	ABS-Auslassventil hinten rechts	absvalve
+276	ABS outlet valve, rear left	ABS-Auslassventil hinten links	absvalve
+281	Vehicle speed sensor	Geschwindigkeitsgeber	speed
+282	Throttle actuator	Drosselklappensteller	throttle
+283	Wheel speed sensor, front left	Raddrehzahlsensor vorn links	wheel
+285	Wheel speed sensor, front right	Raddrehzahlsensor vorn rechts	wheel
+287	Wheel speed sensor, rear right	Raddrehzahlsensor hinten rechts	wheel
+290	Wheel speed sensor, rear left	Raddrehzahlsensor hinten links	wheel
+293	Gear selector switch	Multifunktionsschalter am Getriebe	gearbox
+300	Gearbox oil temperature sensor	Geber für Getriebeöltemperatur	gearbox
+301	ABS return pump	ABS-Rückförderpumpe	abspump
+302	ABS valve relay	Relais für ABS-Ventile	abspump
+513	Engine speed sensor	Drehzahlgeber am Motor	crank
+515	Camshaft position sensor	Nockenwellensensor	crank
+516	Idle switch	Leerlaufschalter	throttle
+518	Throttle position sensor	Drosselklappenpotentiometer	throttle
+519	Intake pressure sensor	Saugrohrdruckgeber	air
+520	Air flow meter	Luftmengen- oder Luftmassenmesser	air
+522	Coolant temperature sensor	Kühlmitteltemperaturgeber	coolant
+523	Intake air temperature sensor	Ansauglufttemperaturgeber	air
+524	Knock sensor 1	Klopfsensor 1	knock
+525	Oxygen sensor	Lambdasonde	lambda
+526	Brake light switch	Bremslichtschalter	brakeswitch
+527	Intake manifold temperature sensor	Saugrohrtemperaturgeber	air
+530	Throttle actuator position	Stellung des Drosselklappenstellers	throttle
+532	Supply voltage	Versorgungsspannung	voltage
+533	Idle speed control	Leerlaufregelung	idle
+537	Fuel mixture control	Gemischregelung (Lambdaregelung)	mixture
+540	Knock sensor 2	Klopfsensor 2	knock
+553	Air mass meter	Luftmassenmesser	air
+560	Exhaust gas recirculation	Abgasrückführung	egr
+561	Fuel mixture adaptation	Gemischanpassung	mixture
+575	Intake manifold pressure	Saugrohrdruck	boost
+588	Driver airbag igniter	Zünder Fahrerairbag	airbag
+589	Passenger airbag igniter	Zünder Beifahrerairbag	airbag
+591	Driver belt switch	Gurtschalter Fahrerseite	airbag
+592	Passenger belt switch	Gurtschalter Beifahrerseite	airbag
+593	Passenger seat occupancy switch	Sitzbelegung Beifahrersitz	airbag
+594	Airbag igniter circuits	Zündkreise der Airbags	airbag
+595	Crash data stored	Crashdaten gespeichert	crash
+597	Wheel speeds do not match	Raddrehzahlen passen nicht zusammen	wheel
+600	Temperature flap position	Stellung der Temperaturklappe	flap
+601	Central flap position	Stellung der Zentralklappe	flap
+602	Footwell and defrost flap position	Stellung der Fußraum- und Defrostklappe	flap
+603	Footwell and defrost flap motor	Stellmotor Fußraum- und Defrostklappe	flap
+624	Air conditioning compressor engagement	Zuschaltung des Klimakompressors	climate
+625	Speed signal	Geschwindigkeitssignal	speed
+668	Battery voltage (terminal 30)	Bordspannung (Klemme 30)	voltage
+753	Wiring to a wheel speed sensor	Leitung zu einem Raddrehzahlsensor	wheel
+758	Secondary air system	Sekundärluftsystem	sai
+771	Fuel level sensor	Tankgeber	fuelgauge
+772	Oil pressure switch	Öldruckschalter	oil
+773	Oil pressure sensor	Öldruckgeber	oil
+777	Accelerator pedal sensor	Gaspedalgeber	pedal
+778	Steering angle sensor	Lenkwinkelsensor	esp
+779	Outside temperature sensor	Außentemperaturfühler	outside
+785	Dashboard temperature sensor	Temperaturfühler Schalttafel	climate
+787	Fresh air temperature sensor	Temperaturfühler Frischluft	climate
+792	Air conditioning pressure switch	Druckschalter der Klimaanlage	climate
+797	Sunlight sensor	Sonnensensor	climate
+810	Brake pressure sensors	Bremsdruckgeber	esp
+812	Release switch in brake booster	Löseschalter im Bremskraftverstärker	esp
+816	Power steering sensor	Lenkhilfesensor	steering
+817	Power steering overheating protection	Überhitzungsschutz der Lenkhilfe	steering
+819	Air conditioning high pressure sensor	Hochdruckgeber der Klimaanlage	climate
+849	Ignition switch, key-in contact	Zündschloss, S-Kontakt	ignition
+850	Radio output to amplifier	Radio-Ausgang zum Verstärker	audio
+851	Speakers	Lautsprecher	audio
+852	Front speakers	Lautsprecher vorn	audio
+853	Rear speakers	Lautsprecher hinten	audio
+855	Connection to CD changer	Verbindung zum CD-Wechsler	cdchanger
+856	Radio antenna	Radioantenne	audio
+883	Ignition switch, terminal S	Zündschloss, Klemme S	ignition
+884	Ignition switch, terminal X	Zündschloss, Klemme X	ignition
+885	Ignition switch, terminal 50 (starter)	Zündschloss, Klemme 50 (Anlasser)	ignition
+907	Consumers switched off to save power	Verbraucher abgeschaltet, um Strom zu sparen	voltage
+912	Window switch, front left	Fensterheberschalter vorn links	window
+913	Window switch, front right	Fensterheberschalter vorn rechts	window
+914	Window switch, rear left	Fensterheberschalter hinten links	window
+915	Window switch, rear right	Fensterheberschalter hinten rechts	window
+918	Ground (terminal 31)	Masse (Klemme 31)	voltage
+926	Permanent power (terminal 30)	Dauerplus (Klemme 30)	voltage
+928	Door lock, driver's side	Türschloss Fahrerseite	lock
+929	Door lock, passenger side	Türschloss Beifahrerseite	lock
+930	Door lock, rear left	Türschloss hinten links	lock
+931	Door lock, rear right	Türschloss hinten rechts	lock
+932	Window motor, driver's side	Fensterhebermotor Fahrerseite	window
+933	Window motor, passenger side	Fensterhebermotor Beifahrerseite	window
+934	Window motor, rear left	Fensterhebermotor hinten links	window
+935	Window motor, rear right	Fensterhebermotor hinten rechts	window
+939	Mirror motor, driver's side	Spiegelmotor Fahrerseite	mirror
+940	Mirror motor, passenger side	Spiegelmotor Beifahrerseite	mirror
+943	Heated mirror, driver's side	Spiegelheizung Fahrerseite	mirror
+944	Heated mirror, passenger side	Spiegelheizung Beifahrerseite	mirror
+946	Interior light	Innenleuchte	lights
+955	Remote key 1	Funkschlüssel 1	remote
+956	Remote key 2	Funkschlüssel 2	remote
+957	Remote key 3	Funkschlüssel 3	remote
+958	Remote key 4	Funkschlüssel 4	remote
+1128	Immobilizer reader coil	Lesespule der Wegfahrsperre	immocoil
+1130	ABS operation	ABS-Betrieb	absgeneral
+1134	Alarm horn	Alarmhorn	alarm
+1141	Tailgate release switch	Schalter für Heckklappe	lock
+1165	Throttle body	Drosselklappeneinheit	throttle
+1169	Door contact, driver's side	Türkontakt Fahrerseite	lock
+1176	Key not accepted	Schlüssel nicht erkannt	immokey
+1177	Engine control module	Motorsteuergerät	immoecu
+1179	Key programming incorrect	Schlüssel falsch angelernt	immoprog
+1180	Wiring for air conditioning shut-off by the engine	Leitung zur Klimaabschaltung durch den Motor	climate
+1182	Altitude adaptation	Höhenanpassung	air
+1196	Data bus to the gearbox	Datenbus zum Getriebe	bus
+1200	Power supply of the ABS valves	Stromversorgung der ABS-Ventile	abspump
+1201	Power supply of the ABS pump	Stromversorgung der ABS-Pumpe	abspump
+1203	Connection between ABS and instrument cluster	Verbindung zwischen ABS und Kombiinstrument	bus
+1206	Signal for how long the ignition was off	Signal für die Standzeit bei Zündung aus	standtime
+1217	Side airbag igniter, driver's side	Zünder Seitenairbag Fahrerseite	airbag
+1218	Side airbag igniter, passenger side	Zünder Seitenairbag Beifahrerseite	airbag
+1221	Side crash sensor, driver's side	Crashsensor seitlich, Fahrerseite	airbag
+1222	Side crash sensor, passenger side	Crashsensor seitlich, Beifahrerseite	airbag
+1224	Control module does not match the car	Steuergerät passt nicht zum Fahrzeug	wrongmodule
+1226	Crash data stored, side airbag, driver's side	Crashdaten gespeichert, Seitenairbag Fahrerseite	crash
+1227	Crash data stored, side airbag, passenger side	Crashdaten gespeichert, Seitenairbag Beifahrerseite	crash
+1235	Secondary air valve	Sekundärluftventil	sai
+1247	Fuel vapor valve	Ventil der Tankentlüftung	evap
+1249	Fuel injector, cylinder 1	Einspritzventil Zylinder 1	injector
+1250	Fuel injector, cylinder 2	Einspritzventil Zylinder 2	injector
+1251	Fuel injector, cylinder 3	Einspritzventil Zylinder 3	injector
+1252	Fuel injector, cylinder 4	Einspritzventil Zylinder 4	injector
+1253	Fuel injector, cylinder 5	Einspritzventil Zylinder 5	injector
+1254	Fuel injector, cylinder 6	Einspritzventil Zylinder 6	injector
+1257	Idle control valve	Leerlaufregelventil	idle
+1259	Fuel pump relay	Kraftstoffpumpenrelais	fuelpump
+1262	Boost pressure valve	Ladedruckventil	boost
+1265	Exhaust gas recirculation valve	Abgasrückführungsventil	egr
+1266	Glow plug relay	Glühkerzenrelais	glow
+1268	Diesel quantity adjuster	Mengensteller der Dieselpumpe	dieselpump
+1269	Diesel injection start valve	Ventil für Einspritzbeginn	dieselpump
+1270	Air conditioning compressor clutch	Magnetkupplung der Klimaanlage	climate
+1271	Temperature flap motor	Stellmotor Temperaturklappe	flap
+1272	Central flap motor	Stellmotor Zentralklappe	flap
+1273	Interior fan	Innenraumgebläse	climate
+1274	Air flow flap motor	Stellmotor Staudruckklappe	flap
+1276	ABS hydraulic pump	ABS-Hydraulikpumpe	abspump
+1280	Passenger airbag switched off	Beifahrerairbag abgeschaltet	airbagoff
+1281	Driver airbag switched off	Fahrerairbag abgeschaltet	airbagoff
+1299	Data bus gateway	Datenbus-Gateway	bus
+1304	Radio	Radio	nobus
+1309	Power steering module	Steuergerät Lenkhilfe	nobus
+1312	Drivetrain data bus	Datenbus Antrieb	bus
+1314	Engine control module	Motorsteuergerät	nobus
+1315	Gearbox control module	Getriebesteuergerät	nobus
+1316	Brake control module	Bremsensteuergerät	nobus
+1317	Instrument cluster	Kombiinstrument	nobus
+1320	Climate control module	Steuergerät Klimaanlage	nobus
+1321	Airbag control module	Steuergerät Airbag	nobus
+1328	Comfort data bus	Datenbus Komfort	bus
+1329	Comfort data bus in emergency mode	Datenbus Komfort im Notlauf	bus
+1330	Comfort control module	Steuergerät Komfortsystem	nobus
+1331	Door module, driver's side	Türsteuergerät Fahrerseite	nobus
+1332	Door module, passenger side	Türsteuergerät Beifahrerseite	nobus
+1333	Door module, rear left	Türsteuergerät hinten links	nobus
+1334	Door module, rear right	Türsteuergerät hinten rechts	nobus
+1336	Comfort data bus	Datenbus Komfort	bus
+1423	Lateral acceleration sensor	Sensor für Querbeschleunigung	esp
+1435	Brake pressure sensor	Bremsdruckgeber	esp
+1486	System test started	Systemtest gestartet	testmode
+1542	Yaw rate sensor	Drehratensensor	esp
+65535	Control module faulty	Steuergerät defekt	internal
+P0101	Air mass meter reading not plausible	Luftmassenmesser unplausibel	air
+P0102	Air mass meter reading too low	Luftmassenmesser: Signal zu klein	air
+P0103	Air mass meter reading too high	Luftmassenmesser: Signal zu groß	air
+P0105	Intake pressure sensor	Saugrohrdruckgeber	air
+P0106	Intake pressure not plausible	Saugrohrdruck unplausibel	air
+P0112	Intake air temperature reading too low	Ansauglufttemperatur: Signal zu klein	air
+P0113	Intake air temperature reading too high	Ansauglufttemperatur: Signal zu groß	air
+P0116	Coolant temperature not plausible	Kühlmitteltemperatur unplausibel	coolant
+P0117	Coolant temperature reading too low	Kühlmitteltemperatur: Signal zu klein	coolant
+P0118	Coolant temperature reading too high	Kühlmitteltemperatur: Signal zu groß	coolant
+P0120	Throttle position sensor	Drosselklappengeber	throttle
+P0121	Throttle position not plausible	Drosselklappenstellung unplausibel	throttle
+P0122	Throttle position reading too low	Drosselklappengeber: Signal zu klein	throttle
+P0123	Throttle position reading too high	Drosselklappengeber: Signal zu groß	throttle
+P0130	Oxygen sensor before the catalyst	Lambdasonde vor Kat	lambda
+P0131	Oxygen sensor before the catalyst: voltage too low	Lambdasonde vor Kat: Spannung zu niedrig	lambda
+P0132	Oxygen sensor before the catalyst: voltage too high	Lambdasonde vor Kat: Spannung zu hoch	lambda
+P0133	Oxygen sensor before the catalyst: reacts slowly	Lambdasonde vor Kat: reagiert zu langsam	lambda
+P0134	Oxygen sensor before the catalyst: no activity	Lambdasonde vor Kat: keine Aktivität	lambda
+P0135	Oxygen sensor before the catalyst: heater	Lambdasonde vor Kat: Heizung	lambda
+P0136	Oxygen sensor after the catalyst	Lambdasonde nach Kat	lambda
+P0140	Oxygen sensor after the catalyst: no activity	Lambdasonde nach Kat: keine Aktivität	lambda
+P0141	Oxygen sensor after the catalyst: heater	Lambdasonde nach Kat: Heizung	lambda
+P0170	Fuel mixture control	Gemischregelung	mixture
+P0171	Fuel mixture too lean	Gemisch zu mager	lean
+P0172	Fuel mixture too rich	Gemisch zu fett	rich
+P0201	Fuel injector, cylinder 1	Einspritzventil Zylinder 1	injector
+P0202	Fuel injector, cylinder 2	Einspritzventil Zylinder 2	injector
+P0203	Fuel injector, cylinder 3	Einspritzventil Zylinder 3	injector
+P0204	Fuel injector, cylinder 4	Einspritzventil Zylinder 4	injector
+P0234	Boost pressure too high	Ladedruck zu hoch	boost
+P0236	Boost pressure sensor	Ladedruckgeber	boost
+P0299	Boost pressure too low	Ladedruck zu niedrig	boost
+P0300	Misfires on several cylinders	Zündaussetzer an mehreren Zylindern	misfire
+P0301	Misfires on cylinder 1	Zündaussetzer Zylinder 1	misfire
+P0302	Misfires on cylinder 2	Zündaussetzer Zylinder 2	misfire
+P0303	Misfires on cylinder 3	Zündaussetzer Zylinder 3	misfire
+P0304	Misfires on cylinder 4	Zündaussetzer Zylinder 4	misfire
+P0321	Engine speed sensor signal not plausible	Drehzahlgeber: Signal unplausibel	crank
+P0322	Engine speed sensor: no signal	Drehzahlgeber: kein Signal	crank
+P0325	Knock sensor 1	Klopfsensor 1	knock
+P0327	Knock sensor 1: signal too low	Klopfsensor 1: Signal zu klein	knock
+P0332	Knock sensor 2: signal too low	Klopfsensor 2: Signal zu klein	knock
+P0340	Camshaft position sensor	Nockenwellensensor	crank
+P0341	Camshaft position signal not plausible	Nockenwellensensor: Signal unplausibel	crank
+P0342	Camshaft position sensor: signal too low	Nockenwellensensor: Signal zu klein	crank
+P0343	Camshaft position sensor: signal too high	Nockenwellensensor: Signal zu groß	crank
+P0400	Exhaust gas recirculation	Abgasrückführung	egr
+P0401	Exhaust gas recirculation: flow too low	Abgasrückführung: Durchsatz zu gering	egr
+P0402	Exhaust gas recirculation: flow too high	Abgasrückführung: Durchsatz zu groß	egr
+P0411	Secondary air system: wrong flow	Sekundärluftsystem: Durchsatz falsch	sai
+P0420	Catalyst not working well enough	Katalysator arbeitet nicht ausreichend	cat
+P0422	Catalyst not working well enough	Katalysator arbeitet nicht ausreichend	cat
+P0440	Fuel vapor system	Tankentlüftung	evap
+P0441	Fuel vapor system: wrong flow	Tankentlüftung: Durchsatz falsch	evap
+P0442	Fuel vapor system: small leak	Tankentlüftung: kleines Leck	evap
+P0443	Fuel vapor valve	Ventil der Tankentlüftung	evap
+P0455	Fuel vapor system: large leak	Tankentlüftung: großes Leck	evap
+P0501	Speed signal not plausible	Geschwindigkeitssignal unplausibel	speed
+P0506	Idle speed too low	Leerlaufdrehzahl zu niedrig	idle
+P0507	Idle speed too high	Leerlaufdrehzahl zu hoch	idle
+P0560	Supply voltage not plausible	Versorgungsspannung unplausibel	voltage
+P0562	Supply voltage too low	Versorgungsspannung zu niedrig	voltage
+P0563	Supply voltage too high	Versorgungsspannung zu hoch	voltage
+P0571	Brake light switch signal not plausible	Bremslichtschalter: Signal unplausibel	brakeswitch
+P0601	Control module memory fault	Speicherfehler im Steuergerät	internal
+P0604	Control module memory fault (RAM)	Speicherfehler im Steuergerät (RAM)	internal
+P0605	Control module memory fault (ROM)	Speicherfehler im Steuergerät (ROM)	internal
+P1128	Fuel mixture too lean over the whole range	Gemisch im gesamten Bereich zu mager	lean
+P1136	Fuel mixture too lean at idle	Gemisch im Leerlauf zu mager	lean
+P1545	Throttle control	Drosselklappensteuerung	throttle
+P1556	Boost pressure control: pressure too low	Ladedruckregelung: Druck zu niedrig	boost
+P1557	Boost pressure control: pressure too high	Ladedruckregelung: Druck zu hoch	boost
+P1570	Engine blocked by the immobilizer	Motor durch Wegfahrsperre gesperrt	immoblock
+P1602	Permanent power (terminal 30) too low	Dauerplus (Klemme 30) zu niedrig	voltage

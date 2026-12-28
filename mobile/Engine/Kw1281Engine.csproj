@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kw1281Engine</AssemblyName>
+    <RootNamespace>Kw1281Mobile</RootNamespace>
+    <GregDir>$(MSBuildThisFileDirectory)../../external/kw1281test/</GregDir>
+    <Version>$(MobileVersion)</Version>
+  </PropertyGroup>
+
+  <!--
+    Greg Menounos's KW1281Test (MIT, see LICENSE-KW1281Test.txt) is compiled in unchanged from the
+    submodule. Only the command-line entry point and the desktop serial ports are left out;
+    Greg/Shims.cs and Usb/ stand in for them.
+  -->
+  <ItemGroup>
+    <Compile Include="$(GregDir)**/*.cs" LinkBase="Greg/kw1281test"
+             Exclude="$(GregDir)Tests/**;$(GregDir)GitHub/**;$(GregDir)bin/**;$(GregDir)obj/**;$(GregDir)Program.cs;$(GregDir)Interface/FtdiInterface.cs;$(GregDir)Interface/LinuxInterface.cs;$(GregDir)Interface/GenericInterface.cs" />
+    <EmbeddedResource Include="../../LICENSE-KW1281Test.txt" LogicalName="LICENSE-KW1281Test.txt" />
+    <EmbeddedResource Include="Usb/LICENSE-usb-serial-for-android.txt" LogicalName="LICENSE-usb-serial-for-android.txt" />
+    <EmbeddedResource Include="Explain/faults.tsv" LogicalName="faults.tsv" />
+    <EmbeddedResource Include="Explain/advice.tsv" LogicalName="advice.tsv" />
+    <InternalsVisibleTo Include="Kw1281Mobile.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

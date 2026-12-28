@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Version shown in the app and used for the APK. Bump for every release. -->
+    <MobileVersion>0.1.0</MobileVersion>
+    <MobileVersionCode>1</MobileVersionCode>
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
+  </PropertyGroup>
+</Project>
