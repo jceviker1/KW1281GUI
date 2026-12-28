@@ -30,6 +30,13 @@ dotnet run --project mobile/App.Preview -- /tmp/screens
 dotnet publish mobile/App.Android -c Release
 ```
 
+Sign the unsigned `.apk` from `App.Android/bin/Release` for distribution:
+
+```
+zipalign -f -P 16 4 io.github.jceviker1.kw1281mobile.apk aligned.apk
+apksigner sign --ks <keystore> --ks-key-alias kw1281 --out KW1281-Car-Check.apk aligned.apk
+```
+
 Updates only install over a copy signed with the same key. The key is not in this
 repository. Raise `MobileVersion` and `MobileVersionCode` in `Directory.Build.props`
 for every release.
