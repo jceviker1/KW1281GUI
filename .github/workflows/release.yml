@@ -40,6 +40,14 @@ jobs:
         with:
           submodules: true
 
+      # GitHub does not let a workflow release an older commit whose workflow file differs from the one
+      # on the main branch. "Re-run jobs" does exactly that, and would only fail at the very end.
+      - name: Check that this is the newest code
+        run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/${{ github.event.repository.default_branch }}" --jq .sha)
+          [ "$GITHUB_SHA" = "$newest" ] || {
+            echo "::error::This run uses old code. Do not re-run it. Open Actions > Release and press Run workflow to start a new one."; exit 1; }
+
       - name: Check the version number
         run: |
           [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Use a version like 1.0.1"; exit 1; }
