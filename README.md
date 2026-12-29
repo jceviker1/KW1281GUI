@@ -74,6 +74,10 @@ included in any derived work. The full text is in
 [LICENSE-KW1281Test.txt](LICENSE-KW1281Test.txt) and is packaged with every
 build. Keep that file in any fork or redistribution.
 
+The license texts of the libraries the apps include are in [`licenses`](licenses/README.md).
+They ship with every build too: behind the **Licenses** button of the desktop app, under
+**About and licenses** on Android, and in `/usr/share/doc/kw1281gui` on a Chromebook.
+
 ## Disclaimer
 
 Diagnostic / immobiliser work can disable a vehicle if done wrong. Use at your

@@ -35,7 +35,7 @@ namespace KW1281Gui
         private ComboBox baudBox, langBox, cmdBox;
         private NumericUpDown keysBox;
         private Button browseBtn, identClusterBtn, identEngineBtn, readFaultsBtn, getSkcBtn,
-                       adaptBtn, runCmdBtn, stopBtn, clearBtn, updateBtn;
+                       adaptBtn, runCmdBtn, stopBtn, clearBtn, updateBtn, licensesBtn;
         private TextBlock exeLbl, portLbl, baudLbl, langLbl, skcLbl, keysLbl,
                           cmdLbl, addrLbl, argsLbl, hintLbl, statusLbl;
 
@@ -141,6 +141,7 @@ namespace KW1281Gui
                 ["run"] = "Run Command",
                 ["stop"] = "Stop",
                 ["clear"] = "Clear Output",
+                ["licenses"] = "Licenses",
                 ["update"] = "Check for updates",
                 ["ready"] = "Ready.",
                 ["running"] = "Running…  (watch the console below)",
@@ -188,6 +189,7 @@ namespace KW1281Gui
                 ["run"] = "Befehl ausführen",
                 ["stop"] = "Stopp",
                 ["clear"] = "Ausgabe löschen",
+                ["licenses"] = "Lizenzen",
                 ["update"] = "Nach Updates suchen",
                 ["ready"] = "Bereit.",
                 ["running"] = "Läuft…  (Ausgabe unten beachten)",
@@ -291,10 +293,12 @@ namespace KW1281Gui
             stopBtn.Click += (s, e) => StopCurrent();
             clearBtn = new Button { MinWidth = 130, Margin = new Thickness(0, 0, 6, 0) };
             clearBtn.Click += (s, e) => { outputBox.Text = ""; };
-            updateBtn = new Button { MinWidth = 160 };
+            updateBtn = new Button { MinWidth = 160, Margin = new Thickness(0, 0, 6, 0) };
             updateBtn.Click += async (s, e) => await CheckForUpdates(true);
+            licensesBtn = new Button { MinWidth = 100 };
+            licensesBtn.Click += async (s, e) => await ShowLicenses();
             var row8 = new WrapPanel { Orientation = Orientation.Horizontal };
-            row8.Children.Add(stopBtn); row8.Children.Add(clearBtn); row8.Children.Add(updateBtn);
+            row8.Children.Add(stopBtn); row8.Children.Add(clearBtn); row8.Children.Add(updateBtn); row8.Children.Add(licensesBtn);
 
             var top = new StackPanel { Orientation = Orientation.Vertical, Spacing = 8, Margin = new Thickness(10) };
             foreach (var c in new Control[] { row1, row2, row3, row4, row5, row6, hintLbl, row8 })
@@ -322,6 +326,39 @@ namespace KW1281Gui
             DockPanel.SetDock(statusLbl, Dock.Bottom);
             root.Children.Add(top); root.Children.Add(statusLbl); root.Children.Add(outputBox);
             Content = root;
+        }
+
+        // KW1281Test's license and the licenses of the libraries, which are all installed next to the app.
+        private async Task ShowLicenses()
+        {
+            var files = Directory.GetFiles(AppContext.BaseDirectory, "LICENSE-*.txt")
+                .Concat(Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "licenses"), "*.txt").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+                .ToList();
+            var list = new ListBox
+            {
+                Width = 230,
+                ItemsSource = files.Select(f => Path.GetFileNameWithoutExtension(f).Replace("LICENSE-", "")).ToList()
+            };
+            var text = new TextBox
+            {
+                IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
+                FontFamily = new FontFamily("monospace"), FontSize = 12, VerticalContentAlignment = VerticalAlignment.Top
+            };
+            list.SelectionChanged += (s, e) =>
+            {
+                if (list.SelectedIndex < 0) return;
+                text.Text = File.ReadAllText(files[list.SelectedIndex]);
+                text.CaretIndex = 0;
+            };
+            var root = new DockPanel { LastChildFill = true };
+            DockPanel.SetDock(list, Dock.Left);
+            root.Children.Add(list); root.Children.Add(text);
+            list.SelectedIndex = 0;
+            await new Window
+            {
+                Title = T("licenses"), Width = 860, Height = 600, Content = root,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            }.ShowDialog(this);
         }
 
         private static TextBlock Lbl(double w) =>
@@ -361,7 +398,7 @@ namespace KW1281Gui
             identClusterBtn.Content = T("identCluster"); identEngineBtn.Content = T("identEngine");
             readFaultsBtn.Content = T("readFaults"); getSkcBtn.Content = T("getSkc");
             adaptBtn.Content = T("adapt"); runCmdBtn.Content = T("run");
-            stopBtn.Content = T("stop"); clearBtn.Content = T("clear"); updateBtn.Content = T("update");
+            stopBtn.Content = T("stop"); clearBtn.Content = T("clear"); updateBtn.Content = T("update"); licensesBtn.Content = T("licenses");
             OnCmdSelected();
             SetRunning(running);
         }

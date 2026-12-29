@@ -71,6 +71,12 @@ File.WriteAllText(Path.Combine(folder, "report-de.txt"), phone.Shared);
 Tap("Zurück");
 Tap("Über die App und Lizenzen");
 Shot("15-about-dark-de");
+Tap("Microsoft .NET");
+Shot("16-license-dark-de");
+Scroll(20000);
+Shot("17-license-scrolled-dark-de");
+Tap("Zurück");
+Shot("18-about-again-dark-de");
 Console.WriteLine("Done.");
 Environment.Exit(0);
 

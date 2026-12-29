@@ -24,6 +24,9 @@
     <!-- Greg Menounos's MIT license must ship with every build. -->
     <Content Include="../LICENSE-KW1281Test.txt" Link="LICENSE-KW1281Test.txt"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- So must the licenses of the libraries. See licenses/README.md. -->
+    <Content Include="../licenses/shared/*.txt;../licenses/desktop/*.txt" Link="licenses/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

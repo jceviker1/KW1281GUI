@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Kw1281Mobile.Tests" />
+    <!-- License texts of the libraries, shown on the About screen. See licenses/README.md. -->
+    <EmbeddedResource Include="../../licenses/shared/*.txt;../../licenses/android/*.txt" LogicalName="licenses/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

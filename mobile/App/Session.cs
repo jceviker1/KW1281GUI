@@ -12,7 +12,7 @@ using Kw1281Mobile.Usb;
 
 namespace Kw1281Mobile.App;
 
-internal enum Page { Home, Scan, Module, Live, About }
+internal enum Page { Home, Scan, Module, Live, About, License }
 
 /// <summary>What the app is showing and doing. Outlives the view when Android recreates it.</summary>
 public sealed class Session
@@ -72,6 +72,15 @@ public sealed class Session
     internal List<ToolLine> LiveLines { get; } = [];
     internal LiveReading? Reading { get; private set; }
     internal int Group => _runner.LiveGroup;
+
+    /// <summary>The license text the License page shows.</summary>
+    internal License? License { get; private set; }
+
+    internal void OpenLicense(License license)
+    {
+        License = license;
+        Go(Page.License);
+    }
 
     internal string T(Text text) => text.In(Language);
 

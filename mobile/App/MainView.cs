@@ -6,6 +6,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
+using Avalonia.Controls.Templates;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -122,6 +123,7 @@ public sealed class MainView : UserControl
             Page.Module => ModulePage(),
             Page.Live => LivePage(),
             Page.About => AboutPage(),
+            Page.License => LicensePage(),
             _ => HomePage()
         };
         body.Margin = new Thickness(16, 4, 16, 28);
@@ -138,7 +140,7 @@ public sealed class MainView : UserControl
         // Lists come back where they were left. Every other page starts at the top. A page that only
         // changes stays where it is.
         var offset = !newPage ? _scroller.Offset
-            : _shown is Page.Home or Page.Scan ? _scroll.GetValueOrDefault(_shown) : default;
+            : _shown is Page.Home or Page.Scan or Page.About ? _scroll.GetValueOrDefault(_shown) : default;
         _scroller.Content = body;
         if (newPage || offset != default)
         {
@@ -156,6 +158,7 @@ public sealed class MainView : UserControl
             Page.Scan => _s.Busy ? Strings.Checking : Strings.CheckDone,
             Page.Module or Page.Live => Modules.Get(_s.ModuleAddress).Name,
             Page.About => Strings.About,
+            Page.License => new Text(_s.License!.Name, _s.License.Name),
             _ => Strings.AppName
         };
         var grid = new Grid
@@ -626,19 +629,26 @@ public sealed class MainView : UserControl
         var page = Column(16);
         page.Children.Add(VersionCard());
         page.Children.Add(Card(Body(T(Strings.AboutBody))));
-        foreach (var (name, file) in new[]
+        var greg = Column(8);
+        greg.Children.Add(Label(License.Greg.Name, 17, FontWeight.SemiBold));
+        greg.Children.Add(Small(License.Greg.Read()));
+        page.Children.Add(Card(greg));
+        page.Children.Add(Section(T(Strings.OtherLicenses)));
+        page.Children.Add(Rows(License.Libraries.Select(l =>
+            Row(l.Name, T(Strings.ShowLicense), null, null, () => _s.OpenLicense(l)))));
+        return page;
+    }
+
+    private StackPanel LicensePage()
+    {
+        // Some of these have thousands of lines, so only the pieces on the screen are drawn.
+        var page = Column(16);
+        page.Children.Add(new ItemsControl
         {
-            ("KW1281Test, Greg Menounos", "LICENSE-KW1281Test.txt"),
-            ("usb-serial-for-android", "LICENSE-usb-serial-for-android.txt")
-        })
-        {
-            using var reader = new System.IO.StreamReader(typeof(DiagnosticRunner).Assembly.GetManifestResourceStream(file)!);
-            var card = Column(8);
-            card.Children.Add(Label(name, 17, FontWeight.SemiBold));
-            card.Children.Add(Small(reader.ReadToEnd().Trim()));
-            page.Children.Add(Card(card));
-        }
-        page.Children.Add(Small("Avalonia (MIT), .NET (MIT)"));
+            ItemsSource = _s.License!.Pieces(),
+            ItemsPanel = new FuncTemplate<Panel?>(() => new VirtualizingStackPanel()),
+            ItemTemplate = new FuncDataTemplate<string>((text, _) => Small(text ?? ""))
+        });
         return page;
     }
 
